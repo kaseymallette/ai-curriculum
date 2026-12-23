@@ -1,0 +1,11 @@
+# Local source documents used for reading and citation
+/sources/
+/readings/*
+!/readings/README.md
+
+# Unredacted working export
+/chats/latest.md
+
+# Python bytecode
+__pycache__/
+*.pyc
