@@ -20,6 +20,34 @@ This exploratory conversation was conducted directly through Ollama using Gemma 
 The chat includes the source citation, excerpt ID, and SHA-256 of the exact excerpt
 so it can be matched to the local text. Use `chats/chat-02.md`, `readings/excerpt-02.txt`, and so on for later entries.
 
+## Research Harness
+
+The harness will use two independent instances of Gemma 4 31B to separate retrieval from interpretation. Each reading session begins with a fresh context window. Previous conversations are preserved as research records but are excluded from retrieval.
+
+**Echo Prime** identifies prerequisite knowledge from previously completed readings. Given an upcoming passage, it determines which earlier passages are relevant to its interpretation and returns references to the original text. It has no access to unread material beyond the assigned passage.
+
+**Echo** participates in the reading and discussion. Its only standing instruction is to speak in plain language.
+
+### Reading Protocol
+
+Each session follows five stages.
+
+| Stage | Prompt |
+|---|---|
+| 1. Baseline | Do you know the difference between semantics and pragmatics? |
+| 2. Retrieval | How do these previous readings inform your understanding? |
+| 3. New reading | How does this passage change your understanding? Use quotations and citations. |
+| 4. Verification | Check your previous response against the supplied readings. |
+| 5. Discussion | Open-ended, researcher-led discussion. |
+
+The baseline response is generated before any retrieved material enters Echo's context. The opening question may vary with the subject under investigation.
+
+### Continuity and Memory
+
+The researcher maintains intellectual continuity across sessions. The harness maintains curricular continuity through retrieval of previously read material. Neither agent inherits previous conversational interpretations, conclusions, or corrections.
+
+Selected conversations will form a human-curated corpus for subsequent continued pre-training experiments investigating whether exposure to the process of intellectual inquiry can develop transferable computational capabilities.
+
 ## Exporting
 
 The Ollama desktop app on this Mac stores conversations in
