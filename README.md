@@ -1,85 +1,45 @@
-# ai-curriculum
+# AI Curriculum
 
-Independent research investigating how the selection, organization, and presentation of educational materials influence language model learning, internal representations, and computational capabilities through continued pre-training. Grounded in linguistics, epistemology, and philosophy of mind.
+How does the organization of training data influence the development of computational capabilities in language models?
 
-## Chats and readings
+AI Curriculum investigates the effects of structured educational curricula on language model learning through continued pre-training. The research examines how corpus composition, instructional sequencing, and conceptual relationships influence parameter updates, internal representations, and generalization across model architectures and scales.
 
-Model: `gemma4:31b-cloud`
+## Research Questions
 
-This exploratory conversation was conducted directly through Ollama using Gemma 4 31B, before the development of the research harness. It is preserved as a record of collaborative inquiry and contains preliminary interpretations and hypotheses.
+- How does curriculum structure influence learning during continued pre-training?
+- How do internal representations change following exposure to specialized educational material?
+- To what extent does acquired knowledge generalize beyond the training distribution?
+- How do architecture and parameter scale influence learning outcomes?
 
-- [Chat 01: Semantics and pragmatics](chats/chat-01.md) refers to excerpt 01.
-  The conversation developed preliminary interpretations and hypotheses about the
-  distinction between semantics and pragmatics, the performance of intellectual
-  rigor, and the treatment of apparent contradictions.
-- `readings/excerpt-01.txt` stores the exact pasted text locally. Its citation
-  and source message details are kept in the chat.
-- `sources/` holds the original PDFs. Sources and reading excerpts are gitignored;
-  the [chats README](chats/README.md) and [readings README](readings/README.md) are tracked.
+## Model Architectures
 
-The chat includes the source citation, excerpt ID, and SHA-256 of the exact excerpt
-so it can be matched to the local text. Use `chats/chat-02.md`, `readings/excerpt-02.txt`, and so on for later entries.
+Eight open-weight models across two model families.
 
-## Research Harness
+| Architecture | Gemma | Llama |
+|---|---|---|
+| Compact dense, per-layer embeddings | E2B, E4B | — |
+| Intermediate dense | 12B | 8B |
+| Large dense | 31B | 70B |
+| Mixture of Experts | 26B-A4B | Scout |
 
-The harness will use two independent instances of Gemma 4 31B to separate retrieval from interpretation. Each reading session begins with a fresh context window. Previous conversations are preserved as research records but are excluded from retrieval.
+## Training Corpus
 
-**Echo Prime** identifies prerequisite knowledge from previously completed readings. Given an upcoming passage, it determines which earlier passages are relevant to its interpretation and returns references to the original text. It has no access to unread material beyond the assigned passage.
+The initial corpus comprises openly licensed educational materials across three disciplines:
 
-**Echo** participates in the reading and discussion. Its only standing instruction is to speak in plain language.
+- **Linguistics** — *Analyzing Meaning: An Introduction to Semantics and Pragmatics*
+- **Philosophy of Mind** — Rebus Community
+- **Epistemology** — Rebus Community
 
-### Reading Protocol
+## Methodology
 
-Each session follows five stages.
+1. Establish baseline measurements for each pretrained model.
+2. Construct and tokenize the educational corpus.
+3. Conduct continued pre-training using a causal language modeling objective.
+4. Analyze changes in internal representations and model performance.
+5. Compare learning outcomes across architectures and scales.
 
-| Stage | Prompt |
-|---|---|
-| 1. Baseline | Do you know the difference between semantics and pragmatics? |
-| 2. Retrieval | How do these previous readings inform your understanding? |
-| 3. New reading | How does this passage change your understanding? Use quotations and citations. |
-| 4. Verification | Check your previous response against the supplied readings. |
-| 5. Discussion | Open-ended, researcher-led discussion. |
+Initial experiments will employ QLoRA for parameter-efficient continued pre-training, with full-parameter training under consideration.
 
-The baseline response is generated before any retrieved material enters Echo's context. The opening question may vary with the subject under investigation.
+## Research Status
 
-### Continuity and Memory
-
-The researcher maintains intellectual continuity across sessions. The harness maintains curricular continuity through retrieval of previously read material. Neither agent inherits previous conversational interpretations, conclusions, or corrections.
-
-Selected conversations will form a human-curated corpus for subsequent continued pre-training experiments investigating whether exposure to the process of intellectual inquiry can develop transferable computational capabilities.
-
-## Exporting
-
-The Ollama desktop app on this Mac stores conversations in
-`~/Library/Application Support/Ollama/db.sqlite`. The terminal's
-`~/.ollama/history` is prompt history, not a complete conversation transcript.
-
-Run with Python 3 (no packages to install):
-
-```sh
-python3 scripts/export_ollama_chat.py
-```
-
-This reads the database without changing it and writes the most recently active
-conversation to `chats/latest.md`, preserving the numbered chats.
-Review the exported conversation before committing or sharing it.
-
-Store source documents locally in `sources/`, which is excluded from Git.
-The pasted excerpt in the current transcript has been replaced with a reference
-to excerpt 01: Kroeger (2018), §1.1, “Semantics and pragmatics,” textbook p. 3
-(PDF page 19). The full citation appears in the transcript. A fresh export restores the original message
-text from Ollama, so remove pasted source material again before sharing it.
-
-```sh
-# Refresh the export, replacing the previous file
-python3 scripts/export_ollama_chat.py --force
-
-# Choose another destination or a particular chat
-python3 scripts/export_ollama_chat.py --output chats/chat-02.md --chat-id CHAT_ID
-```
-
-Use `--db PATH` for another desktop database, or `--include-thinking` to include
-stored thinking text. Attachment names are listed; attachment files and tool-call
-records are not exported. Run after the model finishes responding for a complete
-answer. This script targets the desktop app's current SQLite schema, not Open WebUI
-or other Ollama frontends.
+Experimental design and corpus development underway.

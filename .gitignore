@@ -1,11 +1,9 @@
-# Local source documents used for reading and citation
+# Local work in progress (earlier reading sessions, export script)
+wip/
+
+# Local source documents (textbook PDFs)
 /sources/
-/readings/*
-!/readings/README.md
 
-# Unredacted working export
-/chats/latest.md
-
-# Python bytecode
+.DS_Store
 __pycache__/
 *.pyc
