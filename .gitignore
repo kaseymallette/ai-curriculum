@@ -4,6 +4,9 @@ wip/
 # Local source documents (textbook PDFs)
 /sources/
 
+# Local agent rules
+AGENTS.md
+
 .DS_Store
 __pycache__/
 *.pyc
